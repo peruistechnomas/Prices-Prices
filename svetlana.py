@@ -4,27 +4,24 @@ import re
 import requests
 from bs4 import BeautifulSoup
 
-# Lista actualizada de enlaces de Falabella
+# Lista limpia de enlaces de Falabella para monitoreo
 URLS = [
     "https://www.falabella.com.pe/falabella-pe/product/21414094/chompa-hombre-la-martina/21414096",
-    "https://www.falabella.com.pe/falabella-pe/product/80172075/knit-polo/80172304",
-    "https://www.falabella.com.pe/falabella-pe/product/80172058/short-sleeve-knit/80172242",
-    "https://www.falabella.com.pe/falabella-pe/product/21062272/camisa-negro-s/80145407",
+    "https://www.falabella.com.pe/falabella-pe/product/80172058/short-sleeve-knit/80172239",
+    "https://www.falabella.com.pe/falabella-pe/product/21062272/camisa-negro-s/80145408",
     "https://www.falabella.com.pe/falabella-pe/product/80183114/long-sleeve-sweatshirt/80183183",
-    "https://www.falabella.com.pe/falabella-pe/product/80172053/classic-sport-cap/80172221",
-    "https://www.falabella.com.pe/falabella-pe/product/21495609/sskccmslm1-shor/21495613",
     "https://www.falabella.com.pe/falabella-pe/product/151446888/plaza-divers-animada-ilum-ce/151446889",
 ]
 
 DATA_FILE = "last_prices.json"
 
-# Lee las credenciales de Telegram desde las variables de entorno del sistema (GitHub Secrets)
+# Credentials de Telegram desde GitHub Secrets
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
 
 def send_telegram_message(message):
-  """Envía una alerta directa a tu Telegram"""
+  """Envía una alerta directa a Telegram"""
   if not TELEGRAM_TOKEN or not CHAT_ID:
     print("⚠️ Faltan las credenciales de Telegram en el entorno.")
     return
